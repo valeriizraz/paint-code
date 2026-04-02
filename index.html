@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <!-- --------------------------------------- -->
+
+  <header class="header">
+    <div class="container">
+      <button class="header__btn header__btn--add">Добавить краску</button>
+
+      <button class="header__btn header__btn--search">Найти краску</button>
+
+      <button class="header__btn header__btn--adjust">Корректировка</button>
+    </div>
+  </header>
+
+  <!-- --------------------------------------- -->
+
+  <!-- Вывод списка с данными -->
+  <section class="info-paint-code">
+    <div class="container">
+
+    </div>
+  </section>
+
+  <!-- --------------------------------------- -->
+
+  <!-- Вывод таблицы с данными -->
+  <section class="colors">
+    <div class="container">
+      
+    </div>
+  </section>
+
+  <!-- --------------------------------------- -->
+
+  <section class="forms">
+    <div class="container">
+
+            <!-- Форма добавления краски -->
+      <div class="forms__wrapper forms__wrapper--add-color hidden">
+        <form class="forms__form forms__form--add-color">
+
+          <!-- ============================================= -->
+
+          <!-- Код краски -->
+          <label for="paint-code">Код краски</label>
+          <input type="text" name="paintCode" id="paint-code" placeholder="LC9X" required>
+
+          <!-- Цвет -->
+          <label for="paint-color">Цвет</label>
+          <input type="text" name="paintColor" list="paint-color-list" id="paint-color" placeholder="Белый, красный.." required>
+          <datalist class="forms__form-datalist-colors" id="paint-color-list">
+
+          </datalist>
+
+          <!-- ============================================= -->
+
+          <!-- Выбор вида краски -->
+          <label for="solid">
+            <input class="forms__add-color-form-input-radio" type="radio" name="paintType" id="solid" value="Обычная" required>
+          Обычный
+          </label>
+
+          <label for="metallic">
+            <input class="forms__add-color-form-input-radio" type="radio" name="paintType" id="metallic" value="Металик">
+          Металик
+          </label>
+
+          <label for="tri-coat">
+            <input class="forms__add-color-form-input-radio" type="radio" name="paintType" id="tri-coat" value="Трехслойка">
+          Трехслойка
+          </label>
+
+          <!-- ============================================= -->
+
+          <!-- Бренд краски -->
+          <label for="paint-brand">Бренд краски</label>
+          <input type="text" name="paintBrand" list="paint-brand-list" id="paint-brand" placeholder="Standox" required>
+          <datalist class="forms__form-datalist-paint-brand" id="paint-brand-list">
+
+          </datalist>
+
+          <!-- Бренд авто -->
+          <label for="car-brand">Марка авто</label>
+          <input type="text" name="carBrand" list="car-brand-list" id="car-brand" placeholder="Mitsubishi" required>
+          <datalist class="forms__form-datalist-car-brand" id="car-brand-list">
+
+          </datalist>
+
+          <!-- ============================================= -->
+
+          <!-- Продавец -->
+          <label for="seller">Продавец</label>
+          <input type="text" name="seller" id="seller" placeholder="Имя магазина" required>
+
+          <!-- Слой 1 -->
+          <label for="layer-1-quantity">Количество слой 1</label>
+          <input type="number" name="layer1Quantity" id="layer-1-quantity" placeholder="300" required>
+
+          <label for="layer-1-price">Цена слой 1</label>
+          <input type="number" name="layer1Price" id="layer-1-price" placeholder="50" required>
+
+          <!-- Слой 2 -->
+          <label class="forms__add-color-form-label-layer-two hidden" for="layer-2-quantity">Количество слой 2
+            <input type="number" name="layer2Quantity" id="layer-2-quantity" placeholder="150">
+          </label>
+
+          <label class="forms__add-color-form-label-layer-two-price hidden" for="layer-2-price">Цена слой 2
+            <input type="number" name="layer2Price" id="layer-2-price" placeholder="30">
+          </label>
+
+          <label for="paint-note">Заметка</label>
+          <textarea 
+            name="paintNote" 
+            id="paint-note" 
+            placeholder="Например: плохо укрывает, добавил больше растворителя, легла нормально..."
+            rows="4">
+
+          </textarea>
+
+          <div class="block-btn">
+            <button type="submit">Отправить</button>
+            <button type="reset">Очистить</button>
+            <button class="close" type="button">X</button>
+          </div>
+        </form>
+      </div>
+      <!-- Конец формы добавления краски -->
+
+      <!-- --------------------------------------- -->
+
+      <!-- Форма поиска краски -->
+      <div class="forms__wrapper forms__wrapper--search-color hidden">
+        <form class="forms__form forms__form--search-color">
+
+          <label for="search-color-code">Введите код краски</label>
+          <input type="text" name="searchColorCode" id="search-color-code" placeholder="LC9X" required>
+
+          <div class="block-btn">
+            <button type="submit">Отправить</button>
+            <button type="reset">Очистить</button>
+            <button class="close" type="button">X</button>
+          </div>
+        </form>
+      </div>
+      <!-- Конец формы поиска краски -->
+
+      <!-- --------------------------------------- -->
+
+      <!-- Форма коректировки маляра -->
+      <div class="forms__wrapper forms__wrapper--painter-adjustment hidden">
+        <form class="forms__form forms__form--painter-adjustment">
+
+          <!-- Код краски -->
+          <label for="search-color-code-painter-adjustment">Введите код краски</label>
+          <input class="forms__form--input-paint-code" type="text" name="adjustmentColorCode" id="search-color-code-painter-adjustment" placeholder="LC9X" required>
+
+          <!-- Слой 1 -->
+          <label class="label-painter-adjustment" for="adjustment-solvent-amount">Количество добавленного растворителя</label>
+          <input type="number" name="adjustmentSolventAmount" id="adjustment-solvent-amount" placeholder="100" required>
+
+          <label class="label-painter-adjustment" for="adjustment-paint-remaining">Остаток после покраски</label>
+          <input type="number" name="adjustmentPaintRemaining" id="adjustment-paint-remaining" placeholder="200" required>
+
+          <!-- Полка для хранения -->
+          <label class="label-painter-adjustment" for="adjustment-shelf">Полка хранения</label>
+          <input type="text" name="adjustmentShelf" id="adjustment-shelf" placeholder="Полка A3" required>
+
+          <!-- Подтверждение что краска трехслойная -->
+          <label class="label-painter-adjustment-ok" for="adjustment-paint-remaining-ok">Трехслойка?</label>
+          <input class="input-painter-adjustment-ok" type="checkbox" name="adjustmentPaintRemainingOk" id="adjustment-paint-remaining-ok">
+
+          <!-- Слой 2 -->
+          <label class="label-layer2" for="adjustment-layer2-solvent">Количество добавленного растворителя слой 2</label>
+          <input class="input-layer2-adjustment" type="number" name="adjustmentLayer2Solvent" id="adjustment-layer2-solvent" placeholder="100" disabled required>
+
+          <label class="label-layer2-adjustment" for="adjustment-layer2-remaining">Остаток после покраски слой 2</label>
+          <input  class="input-layer2-adjustment" type="number" name="adjustmentLayer2Remaining" id="adjustment-layer2-remaining" placeholder="200" disabled required>
+
+          <div class="block-btn">
+            <button type="submit">Отправить</button>
+            <button type="reset">Очистить</button>
+            <button class="close" type="button">X</button>
+          </div>
+        </form>
+      </div>
+      <!-- Конец формы коректировки маляра -->
+    </div>
+  </section>
+
+  <script src="js/data.js"></script>
+  <script src="js/elements.js"></script>
+  <script src="js/funk.js"></script>
+  <script src="js/render.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>

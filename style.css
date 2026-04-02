@@ -1,0 +1,108 @@
+body {
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+
+  font-size: 16px;
+}
+
+label {
+  display: block;
+  padding: 10px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header .container {
+  padding-top: 10px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.info-paint-code .container {
+  position: relative;
+}
+
+.close-list-btn {
+  position: absolute;
+
+  top: 15px;
+  right: 15px;
+
+  width: 20px;
+  height: 20px;
+  padding: 0;
+}
+
+.colors .container {
+  padding: 10px 0;
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+td, th {
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+.forms__wrapper {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow-y: auto;
+}
+
+.forms__form {
+  position: relative;
+  padding: 50px 30px;
+  background-color: #fff;
+  border-radius: 10px;
+}
+
+.forms__add-color-form-label-layer-two input,
+.forms__add-color-form-label-layer-two-price input {
+  display: block;
+}
+
+.hidden {
+  display: none;
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+
+  width: 20px;
+  height: 20px;
+  padding: 0;
+}
+
+.info-paint-code__list {
+  margin-bottom: 10px;
+}
+
+.label-painter-adjustment-ok {
+  margin: 20px 0;
+}
+
+.block-btn {
+  margin-top: 10px;
+}
+
+textarea {
+  display: block;
+}
